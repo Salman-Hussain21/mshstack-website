@@ -355,32 +355,33 @@ if( $('.onepage').length ){
 
       // isotope
       function isotope(){
-        if ( $('.masonry').length ){
-        var $container = $('.masonry');  
-        $container.isotope({
-          itemSelector: '.grid-item',
-          sortBy : 'parseInt',
-          gutter:0,
-          transitionDuration: "0.5s",
-          columnWidth: '.grid-item'
-        });
-        $('.portfolio_filter ul li a').on("click", function(){
-          $(".portfolio_filter ul li a").removeClass("select-cat");
-          $(this).addClass("select-cat");        
-          var selector = $(this).attr('data-filter');
-          $(".masonry").isotope({
-              filter: selector,
-              animationOptions: {
-                  duration: 750,
-                  easing: 'linear',
-                  queue: false,
+  if ( $('.masonry').length ){
+    var $container = $('.masonry');  
+    $container.isotope({
+      itemSelector: '.grid-item',
+      sortBy : 'parseInt',
+      gutter:0,
+      transitionDuration: "0.5s",
+      columnWidth: '.grid-item',
+      filter: '.smm' // This will filter to show only SMM items by default
+    });
+    
+    $('.portfolio_filter ul li a').on("click", function(){
+      $(".portfolio_filter ul li a").removeClass("select-cat");
+      $(this).addClass("select-cat");        
+      var selector = $(this).attr('data-filter');
+      $(".masonry").isotope({
+        filter: selector,
+        animationOptions: {
+          duration: 750,
+          easing: 'linear',
+          queue: false,
         }
       });
-          return false;
-      });   
-          
-    }
+      return false;
+    });   
   }
+}
 
 
 
